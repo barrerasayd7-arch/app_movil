@@ -1,17 +1,23 @@
-# flutter_application_1
+# App de mascotas perdidas / en adopción
 
-A new Flutter project.
+Los vecinos que pierden una mascota no tienen dónde publicarlo, y quienes 
+quieren adoptar no saben qué mascotas están disponibles. Esta app modela 
+ese dominio con una entidad, un objeto de valor y estados sellados.
 
-## Getting Started
+## El dominio
 
-This project is a starting point for a Flutter application.
+- `Publicacion`       — entidad principal. Identidad: `id`.
+- `Mascota`           — objeto de valor (nombre, especie, raza, edad).
+- `Ubicacion`         — objeto de valor (latitud, longitud, barrio).
+- `EstadoPublicacion` — sellada: Perdida · EnBusqueda · Encontrada · 
+  EnAdopcion · Adoptada.
 
-A few resources to get you started if this is your first Flutter project:
+Decisión: modelo escrito a mano (sin freezed), porque el proyecto es 
+pequeño y quería controlar directamente los mensajes de error de 
+`CampoInvalido` al leer el JSON local.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Cómo correrlo
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+    flutter pub get
+    flutter test
+    flutter run
