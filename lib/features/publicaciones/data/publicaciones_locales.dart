@@ -7,6 +7,12 @@ import 'package:flutter_application_1/features/publicaciones/domain/publicacione
 
 typedef LectorDeAssets = Future<String> Function(String ruta);
 
+/// Implementación del repositorio que lee las publicaciones desde
+/// un archivo JSON local en assets/.
+///
+/// El "lector" se recibe por el constructor (en vez de usar
+/// rootBundle directamente) para poder probar esta clase sin
+/// depender del motor de Flutter.
 class PublicacionesLocales implements PublicacionesRepository {
   PublicacionesLocales({
     LectorDeAssets? lector,

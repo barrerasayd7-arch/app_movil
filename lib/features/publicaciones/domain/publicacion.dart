@@ -4,7 +4,10 @@ import 'package:flutter_application_1/features/publicaciones/domain/estado_publi
 import 'package:flutter_application_1/features/publicaciones/domain/mascota.dart';
 import 'package:flutter_application_1/features/publicaciones/domain/ubicacion.dart';
 
-/// Una publicación de mascota perdida/en adopción.
+/// Una publicación de mascota perdida o en adopción.
+///
+/// Es la entidad principal del dominio: tiene identidad propia (`id`)
+/// y agrupa los datos de la mascota, su ubicación y su estado actual.
 class Publicacion {
   const Publicacion({
     required this.id,
@@ -40,7 +43,8 @@ class Publicacion {
     'fotos': fotos,
   };
 
-  // ── Reglas de negocio ──────────────────────────────────────────────
+  // Reglas de negocio: viven aquí y no en la pantalla, para poder
+  // probarlas sin necesidad de un widget o un emulador.
 
   bool get tieneEvidencia => fotos.isNotEmpty;
 

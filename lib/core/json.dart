@@ -1,3 +1,7 @@
+/* Funciones de lectura defensiva para convertir JSON crudo (dynamic) en
+tipos de Dart. Si un campo no tiene la forma esperada, lanzan
+CampoInvalido diciendo exactamente cuál campo falló y por qué.*/
+
 class CampoInvalido implements Exception {
   const CampoInvalido(this.campo, this.motivo, this.valor);
 

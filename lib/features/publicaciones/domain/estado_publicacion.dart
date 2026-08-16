@@ -1,9 +1,17 @@
 import 'package:flutter_application_1/core/json.dart';
 
-/// En qué punto de su vida está una publicación.
+/// En qué punto de su ciclo de vida está una publicación.
+///
+/// Es una clase sellada: cada estado lleva únicamente los datos que
+/// tienen sentido en ese momento (por ejemplo, "Adoptada" exige un
+/// nuevo dueño, pero "EnBusqueda" no necesita ningún dato extra).
+/// Esto evita combinaciones inválidas que un enum con campos
+/// opcionales sí permitiría.
 sealed class EstadoPublicacion {
   const EstadoPublicacion();
 
+  /// Convierte el texto "tipo" del JSON en el estado correspondiente.
+  /// Es el único lugar donde un String se transforma en un EstadoPublicacion.
   factory EstadoPublicacion.fromJson(Map<String, dynamic> json) {
     final tipo = leerTexto(json, 'tipo');
     return switch (tipo) {
@@ -33,7 +41,8 @@ sealed class EstadoPublicacion {
     },
   };
 
-  /// Regla de negocio: ¿la publicación sigue activa (visible en la app)?
+  /// Regla de negocio: una publicación resuelta (encontrada o adoptada)
+  /// ya no debería mostrarse como activa en la app.
   bool get estaActiva => switch (this) {
     Perdida() || EnBusqueda() || EnAdopcion() => true,
     Encontrada() || Adoptada() => false,

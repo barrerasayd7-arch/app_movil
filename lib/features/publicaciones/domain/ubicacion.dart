@@ -1,5 +1,9 @@
 import 'package:flutter_application_1/core/json.dart';
 
+/// Dónde se vio o se perdió la mascota.
+///
+/// Es un objeto de valor: dos ubicaciones con las mismas coordenadas
+/// y barrio son la misma ubicación.
 class Ubicacion {
   const Ubicacion({
     required this.latitud,
