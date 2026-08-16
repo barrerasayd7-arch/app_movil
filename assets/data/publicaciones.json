@@ -1,0 +1,40 @@
+[
+  {
+    "id": "pub-001",
+    "mascota": {
+      "nombre": "lulú",
+      "especie": "perro",
+      "raza": "chanda",
+      "edadMeses": 60
+    },
+    "ubicacion": { "latitud": 10.4631, "longitud": -73.2532, "barrio": "la nevada" },
+    "creadoEn": "2026-08-10T19:05:00Z",
+    "estado": { "tipo": "perdida", "fechaExtravio": "2026-08-10T15:00:00Z" },
+    "fotos": ["https://ejemplo.co/f/firulais1.jpg"]
+  },
+  {
+    "id": "pub-002",
+    "mascota": {
+      "nombre": "cuper",
+      "especie": "gato",
+      "raza": "siames",
+      "edadMeses": 23
+    },
+    "ubicacion": { "latitud": 10.4487, "longitud": -73.2601, "barrio": "maria camila" },
+    "creadoEn": "2026-08-11T04:40:00Z",
+    "estado": { "tipo": "en_busqueda" }
+  },
+  {
+    "id": "pub-003",
+    "mascota": {
+      "nombre": "lucas",
+      "especie": "perro",
+      "raza": "labrador",
+      "edadMeses": 60
+    },
+    "ubicacion": { "latitud": 10.4702, "longitud": -73.2489, "barrio": "villa dariana" },
+    "creadoEn": "2026-08-09T13:20:00Z",
+    "estado": { "tipo": "adoptada", "nuevoDueno": "sayd barrera" },
+    "fotos": []
+  }
+]
