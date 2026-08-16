@@ -32,9 +32,12 @@ void main() {
     expect(repo.obtenerTodas(), throwsA(isA<CampoInvalido>()));
   });
 
-  test('el asset declarado en pubspec existe y el modelo lo entiende', () async {
-    TestWidgetsFlutterBinding.ensureInitialized();
-    final repo = PublicacionesLocales(lector: rootBundle.loadString);
-    expect((await repo.obtenerTodas()).length, greaterThanOrEqualTo(3));
-  });
+  test(
+    'el asset declarado en pubspec existe y el modelo lo entiende',
+    () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      final repo = PublicacionesLocales(lector: rootBundle.loadString);
+      expect((await repo.obtenerTodas()).length, greaterThanOrEqualTo(3));
+    },
+  );
 }

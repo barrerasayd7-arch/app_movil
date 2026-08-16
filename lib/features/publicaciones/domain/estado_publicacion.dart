@@ -17,35 +17,35 @@ sealed class EstadoPublicacion {
   }
 
   Map<String, dynamic> toJson() => switch (this) {
-        Perdida(:final fechaExtravio) => {
-            'tipo': 'perdida',
-            'fechaExtravio': fechaExtravio.toIso8601String(),
-          },
-        EnBusqueda() => {'tipo': 'en_busqueda'},
-        Encontrada(:final fecha) => {
-            'tipo': 'encontrada',
-            'fecha': fecha.toIso8601String(),
-          },
-        EnAdopcion() => {'tipo': 'en_adopcion'},
-        Adoptada(:final nuevoDueno) => {
-            'tipo': 'adoptada',
-            'nuevoDueño': nuevoDueno,
-          },
-      };
+    Perdida(:final fechaExtravio) => {
+      'tipo': 'perdida',
+      'fechaExtravio': fechaExtravio.toIso8601String(),
+    },
+    EnBusqueda() => {'tipo': 'en_busqueda'},
+    Encontrada(:final fecha) => {
+      'tipo': 'encontrada',
+      'fecha': fecha.toIso8601String(),
+    },
+    EnAdopcion() => {'tipo': 'en_adopcion'},
+    Adoptada(:final nuevoDueno) => {
+      'tipo': 'adoptada',
+      'nuevoDueño': nuevoDueno,
+    },
+  };
 
   /// Regla de negocio: ¿la publicación sigue activa (visible en la app)?
   bool get estaActiva => switch (this) {
-        Perdida() || EnBusqueda() || EnAdopcion() => true,
-        Encontrada() || Adoptada() => false,
-      };
+    Perdida() || EnBusqueda() || EnAdopcion() => true,
+    Encontrada() || Adoptada() => false,
+  };
 
   String get etiqueta => switch (this) {
-        Perdida() => 'Perdida',
-        EnBusqueda() => 'En búsqueda',
-        Encontrada() => 'Encontrada',
-        EnAdopcion() => 'En adopción',
-        Adoptada(:final nuevoDueno) => 'Adoptada por $nuevoDueno',
-      };
+    Perdida() => 'Perdida',
+    EnBusqueda() => 'En búsqueda',
+    Encontrada() => 'Encontrada',
+    EnAdopcion() => 'En adopción',
+    Adoptada(:final nuevoDueno) => 'Adoptada por $nuevoDueno',
+  };
 }
 
 final class Perdida extends EstadoPublicacion {
@@ -108,13 +108,15 @@ final class EnAdopcion extends EstadoPublicacion {
 }
 
 final class Adoptada extends EstadoPublicacion {
-  const Adoptada(this.nuevoDueno) : assert(nuevoDueno != '', 'adoptar exige dueno');
+  const Adoptada(this.nuevoDueno)
+    : assert(nuevoDueno != '', 'adoptar exige dueno');
 
   final String nuevoDueno;
 
   @override
   bool operator ==(Object other) =>
-      identical(this, other) || other is Adoptada && other.nuevoDueno == nuevoDueno;
+      identical(this, other) ||
+      other is Adoptada && other.nuevoDueno == nuevoDueno;
 
   @override
   int get hashCode => Object.hash(runtimeType, nuevoDueno);

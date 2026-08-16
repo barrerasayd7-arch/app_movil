@@ -12,11 +12,11 @@ class Mascota {
   });
 
   factory Mascota.fromJson(Map<String, dynamic> json) => Mascota(
-        nombre: leerTexto(json, 'nombre'),
-        especie: leerTexto(json, 'especie'),
-        raza: leerTexto(json, 'raza'),
-        edadMeses: leerEntero(json, 'edadMeses'),
-      );
+    nombre: leerTexto(json, 'nombre'),
+    especie: leerTexto(json, 'especie'),
+    raza: leerTexto(json, 'raza'),
+    edadMeses: leerEntero(json, 'edadMeses'),
+  );
 
   final String nombre;
   final String especie;
@@ -24,11 +24,11 @@ class Mascota {
   final int edadMeses;
 
   Map<String, dynamic> toJson() => {
-        'nombre': nombre,
-        'especie': especie,
-        'raza': raza,
-        'edadMeses': edadMeses,
-      };
+    'nombre': nombre,
+    'especie': especie,
+    'raza': raza,
+    'edadMeses': edadMeses,
+  };
 
   @override
   bool operator ==(Object other) =>

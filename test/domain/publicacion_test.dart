@@ -7,7 +7,8 @@ import 'package:flutter_application_1/features/publicaciones/domain/mascota.dart
 import 'package:flutter_application_1/features/publicaciones/domain/publicacion.dart';
 import 'package:flutter_application_1/features/publicaciones/domain/ubicacion.dart';
 
-Publicacion ejemplo({EstadoPublicacion? estado, List<String>? fotos}) => Publicacion(
+Publicacion ejemplo({EstadoPublicacion? estado, List<String>? fotos}) =>
+    Publicacion(
       id: 'pub-001',
       mascota: const Mascota(
         nombre: 'Firulais',
@@ -27,18 +28,22 @@ Publicacion ejemplo({EstadoPublicacion? estado, List<String>? fotos}) => Publica
 
 void main() {
   group('serialización', () {
-    test('una publicación sobrevive la ida y vuelta a JSON sin perder nada', () {
-      final original = ejemplo(
-        estado: Perdida(DateTime.utc(2026, 8, 10, 15, 0)),
-        fotos: const ['https://ejemplo.co/f/1.jpg'],
-      );
+    test(
+      'una publicación sobrevive la ida y vuelta a JSON sin perder nada',
+      () {
+        final original = ejemplo(
+          estado: Perdida(DateTime.utc(2026, 8, 10, 15, 0)),
+          fotos: const ['https://ejemplo.co/f/1.jpg'],
+        );
 
-      final texto = jsonEncode(original.toJson());
-      final vuelta =
-          Publicacion.fromJson(jsonDecode(texto) as Map<String, dynamic>);
+        final texto = jsonEncode(original.toJson());
+        final vuelta = Publicacion.fromJson(
+          jsonDecode(texto) as Map<String, dynamic>,
+        );
 
-      expect(vuelta, equals(original));
-    });
+        expect(vuelta, equals(original));
+      },
+    );
 
     test('una publicación sin la clave fotos se lee con la lista vacía', () {
       final json = ejemplo().toJson()..remove('fotos');
@@ -85,9 +90,7 @@ void main() {
 
     test('copyWith cambia solo lo que se le pasa', () {
       final original = ejemplo();
-      final copia = original.copyWith(
-        estado: const EnAdopcion(),
-      );
+      final copia = original.copyWith(estado: const EnAdopcion());
 
       expect(copia.estado, const EnAdopcion());
       expect(copia.id, original.id);
@@ -97,7 +100,10 @@ void main() {
 
   group('reglas de negocio', () {
     test('una publicación adoptada ya no está activa', () {
-      expect(ejemplo(estado: const Adoptada('Laura Gómez')).estaActiva, isFalse);
+      expect(
+        ejemplo(estado: const Adoptada('Laura Gómez')).estaActiva,
+        isFalse,
+      );
     });
 
     test('una publicación en búsqueda sí está activa', () {
@@ -110,10 +116,7 @@ void main() {
     });
 
     test('la etiqueta de una adopción incluye el nuevo dueño', () {
-      expect(
-        const Adoptada('Laura Gómez').etiqueta,
-        contains('Laura Gómez'),
-      );
+      expect(const Adoptada('Laura Gómez').etiqueta, contains('Laura Gómez'));
     });
   });
 }

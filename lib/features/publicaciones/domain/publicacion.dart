@@ -16,13 +16,13 @@ class Publicacion {
   });
 
   factory Publicacion.fromJson(Map<String, dynamic> json) => Publicacion(
-        id: leerTexto(json, 'id'),
-        mascota: Mascota.fromJson(leerMapa(json, 'mascota')),
-        ubicacion: Ubicacion.fromJson(leerMapa(json, 'ubicacion')),
-        creadoEn: leerFecha(json, 'creadoEn'),
-        estado: EstadoPublicacion.fromJson(leerMapa(json, 'estado')),
-        fotos: leerTextos(json, 'fotos'),
-      );
+    id: leerTexto(json, 'id'),
+    mascota: Mascota.fromJson(leerMapa(json, 'mascota')),
+    ubicacion: Ubicacion.fromJson(leerMapa(json, 'ubicacion')),
+    creadoEn: leerFecha(json, 'creadoEn'),
+    estado: EstadoPublicacion.fromJson(leerMapa(json, 'estado')),
+    fotos: leerTextos(json, 'fotos'),
+  );
 
   final String id;
   final Mascota mascota;
@@ -32,13 +32,13 @@ class Publicacion {
   final List<String> fotos;
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'mascota': mascota.toJson(),
-        'ubicacion': ubicacion.toJson(),
-        'creadoEn': creadoEn.toUtc().toIso8601String(),
-        'estado': estado.toJson(),
-        'fotos': fotos,
-      };
+    'id': id,
+    'mascota': mascota.toJson(),
+    'ubicacion': ubicacion.toJson(),
+    'creadoEn': creadoEn.toUtc().toIso8601String(),
+    'estado': estado.toJson(),
+    'fotos': fotos,
+  };
 
   // ── Reglas de negocio ──────────────────────────────────────────────
 
@@ -58,15 +58,14 @@ class Publicacion {
     Ubicacion? ubicacion,
     EstadoPublicacion? estado,
     List<String>? fotos,
-  }) =>
-      Publicacion(
-        id: id,
-        mascota: mascota ?? this.mascota,
-        ubicacion: ubicacion ?? this.ubicacion,
-        creadoEn: creadoEn,
-        estado: estado ?? this.estado,
-        fotos: fotos ?? this.fotos,
-      );
+  }) => Publicacion(
+    id: id,
+    mascota: mascota ?? this.mascota,
+    ubicacion: ubicacion ?? this.ubicacion,
+    creadoEn: creadoEn,
+    estado: estado ?? this.estado,
+    fotos: fotos ?? this.fotos,
+  );
 
   @override
   bool operator ==(Object other) =>
@@ -81,14 +80,15 @@ class Publicacion {
 
   @override
   int get hashCode => Object.hash(
-        id,
-        mascota,
-        ubicacion,
-        creadoEn,
-        estado,
-        Object.hashAll(fotos),
-      );
+    id,
+    mascota,
+    ubicacion,
+    creadoEn,
+    estado,
+    Object.hashAll(fotos),
+  );
 
   @override
-  String toString() => 'Publicacion($id, ${mascota.nombre}, ${estado.etiqueta})';
+  String toString() =>
+      'Publicacion($id, ${mascota.nombre}, ${estado.etiqueta})';
 }
